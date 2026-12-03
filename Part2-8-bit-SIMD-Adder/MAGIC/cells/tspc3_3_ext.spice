@@ -1,0 +1,24 @@
+* NGSPICE file created from tspc3_3.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt tspc3_3 gnd vdd y clk qb
+M1000 a_13_11# y gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.2636p pd=3.33u as=1.5552p ps=5.76u
+M1001 qb clk a_13_11# Gnd nfet w=2.16u l=0.18u
++  ad=1.7496p pd=5.94u as=1.2636p ps=3.33u
+M1002 qb y vdd vdd pfet w=2.16u l=0.18u
++  ad=2.3328p pd=6.48u as=1.5552p ps=5.76u
+C0 a_13_11# qb 0
+C1 y vdd 0.06898f
+C2 qb gnd 0
+C3 clk qb 0.12124f
+C4 a_13_11# gnd 0
+C5 y qb 0.0161f
+C6 clk gnd 0
+C7 y a_13_11# 0
+C8 y gnd 0.00204f
+C9 vdd qb 0.04002f
+C10 vdd clk 0.11518f
+.ends
+

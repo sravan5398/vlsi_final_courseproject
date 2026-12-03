@@ -1,0 +1,14 @@
+{
+ "name": "cla",
+ "width_lambda": 252,
+ "height_lambda": 432,
+ "area_um2": 881.8,
+ "gates": 6,
+ "blocks": [],
+ "nets_routed": 15,
+ "wire_length_lambda": 5119,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "layout: 30 transistors, schematic: 30 transistors\nLVS: MATCH",
+ "lvs_ok": true
+}

@@ -1,0 +1,183 @@
+{\setlength{\columnsep}{10pt}\begin{multicols}{3}
+\begin{lstlisting}[style=net]
+* Part1-4-bit-CLA/NGSPICE/lib/devices.inc
+.param LAM=0.09u
+.subckt nmos d g s b W=4
+M1 d g s b CMOSN W={W*LAM} L={2*LAM}
++ AS={W*5*LAM*LAM} AD={W*5*LAM*LAM}
++ PS={(2*W+10)*LAM} PD={(2*W+10)*LAM}
+.ends
+.subckt pmos d g s b W=8
+M1 d g s b CMOSP W={W*LAM} L={2*LAM}
++ AS={W*5*LAM*LAM} AD={W*5*LAM*LAM}
++ PS={(2*W+10)*LAM} PD={(2*W+10)*LAM}
+.ends
+* Part1-4-bit-CLA/NGSPICE/lib/cells.inc (critical-path
+* cells; the others differ only in W)
+.subckt inv1p5 a y vdd
+Xp0 vdd a y vdd pmos W=12
+Xn1 0 a y 0 nmos W=6
+.ends inv1p5
+.subckt nand2_1 a b y vdd
+Xp0 vdd a y vdd pmos W=8
+Xn1 y a _x 0 nmos W=8
+Xp2 y b vdd vdd pmos W=8
+Xn3 _x b 0 0 nmos W=8
+.ends nand2_1
+.subckt nor2_1 a b y vdd
+Xp0 y a _x vdd pmos W=16
+Xn1 0 a y 0 nmos W=4
+Xp2 _x b vdd vdd pmos W=16
+Xn3 y b 0 0 nmos W=4
+.ends nor2_1
+.subckt nor2_3 a b y vdd
+Xp0 y a _x vdd pmos W=48
+Xn1 0 a y 0 nmos W=12
+Xp2 _x b vdd vdd pmos W=48
+Xn3 y b 0 0 nmos W=12
+.ends nor2_3
+.subckt oai21_3 a b c y vdd
+Xp0 vdd b _z vdd pmos W=48
+Xn1 x b y 0 nmos W=24
+Xp2 _z a y vdd pmos W=48
+Xn3 y a x 0 nmos W=24
+Xp4 y c vdd vdd pmos W=24
+Xn5 x c 0 0 nmos W=24
+.ends oai21_3
+.subckt aoi21_3 a b c y vdd
+Xp0 m b y vdd pmos W=48
+Xn1 0 b _x 0 nmos W=24
+Xp2 y a m vdd pmos W=48
+Xn3 _x a y 0 nmos W=24
+Xp4 m c vdd vdd pmos W=48
+Xn5 y c 0 0 nmos W=12
+.ends aoi21_3
+.subckt majm_3 a b c y vdd
+Xp0 vdd b _mp vdd pmos W=48
+Xn1 0 b _mn 0 nmos W=24
+Xp2 _mp a y vdd pmos W=48
+Xn3 _mn a y 0 nmos W=24
+Xp4 y c kp vdd pmos W=48
+Xn5 y c kn 0 nmos W=24
+Xp6 kp a vdd vdd pmos W=48
+Xn7 kn a 0 0 nmos W=24
+Xp8 vdd b kp vdd pmos W=48
+Xn9 0 b kn 0 nmos W=24
+.ends majm_3
+.subckt tgxor_3 d sel seln y vdd
+Xp0 d sel y vdd pmos W=24
+Xn1 d seln y 0 nmos W=12
+Xp2 y d _pi vdd pmos W=48
+Xn3 y d _ni 0 nmos W=24
+Xp4 _pi seln vdd vdd pmos W=48
+Xn5 _ni sel 0 0 nmos W=24
+.ends tgxor_3
+.subckt tspc1_2 d clk xn vdd
+Xp0 vdd d _n1 vdd pmos W=32
+Xn1 0 d xn 0 nmos W=8
+Xp2 _n1 clk xn vdd pmos W=32
+.ends tspc1_2
+.subckt tspc2_3 xn clk y vdd
+Xn0 0 xn _n2 0 nmos W=24
+Xp1 vdd clk y vdd pmos W=24
+Xn2 _n2 clk y 0 nmos W=24
+.ends tspc2_3
+.subckt tspc3_3 y clk qb vdd
+Xp0 vdd y qb vdd pmos W=24
+Xn1 0 y _n3 0 nmos W=24
+Xn2 _n3 clk qb 0 nmos W=24
+.ends tspc3_3
+* Part1-4-bit-CLA/NGSPICE/lib/dff.inc
+.subckt DFF d clk q vdd
+Xs1 d clk xn vdd tspc1_2
+Xs2 xn clk y vdd tspc2_3
+Xs3 y clk qb vdd tspc3_3
+Xo qb q vdd inv6
+.ends DFF
+* Part1-4-bit-CLA/NGSPICE/lib/cla4.inc
+.subckt CLA4 a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2
++ s3 c4 vdd
+Xgn0 a0 b0 gn0 vdd nand2_1
+Xtn0 a0 b0 tn0 vdd nor2_1
+Xg0 gn0 g0 vdd inv1p5
+Xt0 tn0 t0 vdd inv1p5
+Xp0 tn0 g0 p0 vdd nor2_1
+Xpn0 t0 gn0 pn0 vdd nand2_1
+Xgn1 a1 b1 gn1 vdd nand2_1
+Xtn1 a1 b1 tn1 vdd nor2_1p5
+Xg1 gn1 g1 vdd inv1p5
+Xt1 tn1 t1 vdd inv1p5
+Xp1 tn1 g1 p1 vdd nor2_1
+Xpn1 t1 gn1 pn1 vdd nand2_1
+Xgn2 a2 b2 gn2 vdd nand2_1
+Xtn2 a2 b2 tn2 vdd nor2_1p5
+Xg2 gn2 g2 vdd inv1p5
+Xt2 tn2 t2 vdd inv1p5
+Xp2 tn2 g2 p2 vdd nor2_1
+Xpn2 t2 gn2 pn2 vdd nand2_1
+Xgn3 a3 b3 gn3 vdd nand2_1
+Xtn3 a3 b3 tn3 vdd nor2_1p5
+Xg3 gn3 g3 vdd inv1p5
+Xt3 tn3 t3 vdd inv1p5
+Xp3 tn3 g3 p3 vdd nor2_1
+Xpn3 t3 gn3 pn3 vdd nand2_1
+Xc1n a0 b0 c0 c1n vdd majm_3
+Xc2 c1n tn1 gn1 c2 vdd oai21_3
+XG32 gn2 tn3 gn3 G32 vdd oai21_1
+XT32 tn3 tn2 T32 vdd nor2_1
+Xc3n c2 t2 g2 c3n vdd aoi21_3
+Xc4n c2 T32 G32 c4n vdd aoi21_2
+Xc4i c4n c4 vdd inv1p5
+Xx0 c0 p0 pn0 s0 vdd tgxor_1
+Xx1 c1n pn1 p1 s1 vdd tgxor_1
+Xx2 c2 p2 pn2 s2 vdd tgxor_2
+Xx3 c3n pn3 p3 s3 vdd tgxor_3
+.ends CLA4
+* Part2-8-bit-SIMD-Adder/NGSPICE/lib/simd8.inc (excerpt)
+* the only new gate of Part II is Xgate
+.subckt SIMD8 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3
++ b4 b5 b6 b7 cin simd_mode s0 s1 s2 s3 s4 s5 s6
++ s7 cout_lo cout vdd
+* ... low lane: CLA4 cells, suffix _l ...
+Xc4n_l c2_l T32_l G32_l c4n_l vdd aoi21_2
+Xc4i_l c4n_l cout_lo vdd inv1p5
+Xgate c4n_l simd_mode cin1 vdd nor2_3
+* ... high lane: same cells, suffix _h,
+*     carry-in cin1 instead of cin ...
+Xc1n_h a4 b4 cin1 c1n_h vdd majm_3
+* ... inverter loads on s0 to s7 ...
+.ends SIMD8
+* Part1-4-bit-CLA/NGSPICE/lib/system.inc (excerpt)
+.subckt SYSTEM clk d_a0 d_a1 d_a2 d_a3 d_b0 d_b1
++ d_b2 d_b3 d_c0 q_s0 q_s1 q_s2 q_s3 q_c4 vdd
+Xfi_a0_s1 d_a0 clk fi_a0.xn vdd tspc1_2
+Xfi_a0_s2 fi_a0.xn clk fi_a0.y vdd tspc2_3
+Xfi_a0_s3 fi_a0.y clk fi_a0.qb vdd tspc3_3
+Xfi_a0_o fi_a0.qb a0 vdd inv6
+* ... 8 more input flip-flops, the CLA4
+*     gates, 5 load inverters ...
+Xfo_s0_s1 s0 clk fo_s0.xn vdd tspc1_2
+Xfo_s0_s2 fo_s0.xn clk fo_s0.y vdd tspc2_3
+Xfo_s0_s3 fo_s0.y clk fo_s0.qb vdd tspc3_3
+Xfo_s0_o fo_s0.qb q_s0 vdd inv6
+* ... 4 more output flip-flops ...
+.ends SYSTEM
+* a deck: handout vector, post-layout
+.include ../lib/post_cla4.inc
+Vs_c0 src_c0 0 pwl(0 1.8 1.99000e-09 1.8
++ 2.01000e-09 0)
+Xd_c0 c0 src_c0 vdd drv
+Xadd a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4
++ vadd CLA4_POST
+Xl_s3 s3 vdd ldinv
+tran 2.500e-13 3.0000e-09
+meas tran up_in0 when v(c0)=0.9 cross=1
++ from=1.94000e-09 to=2.15000e-09
+meas tran up_s3_out when v(s3)=0.9 cross=LAST
++ from=1.94000e-09 to=2.99800e-09
+let tpd_s3_hl_up = (up_s3_out - up_tl) * 1e12
+set curplottitle =
++ "VSaiSravanKumarReddy-2025102033-
++ PartI-Q9-handout-c0-rise-post"
+\end{lstlisting}
+\end{multicols}}

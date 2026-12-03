@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.0165cm,y=1cm,font=\footnotesize]
+% post-layout budget 196.0 + 509.4 + 84.3 (pin) ... measured 818.0
+\draw[mos](-60,1.15)--(0,1.15)--(0,1.65)--(409,1.65)--(409,1.15)--(818,1.15)--(818,1.65)--(880,1.65);\node[left]at(-60,1.4){$clk$};
+\fill[cff](0,0)rectangle(196,.7);\fill[ccy](196,0)rectangle(705.4,.7);\fill[csm](705.4,0)rectangle(789.7,.7);\fill[pattern=north east lines,pattern color=black!45](789.7,0)rectangle(818,.7);
+\foreach\x in{0,196,705.4,789.7,818}\draw[line width=.6pt](\x,0)--(\x,.7);\draw[line width=.6pt](0,0)rectangle(818,.7);
+\node at(98,.35){$t_{cq}=196.0$};\node at(450,.35){$t_{pd,max}=509.4$ ps};\node at(747.5,.35){$t_{su}$};\node[below]at(747,-.0){84.3};
+\draw[dashed,line width=.5pt](0,.7)--(0,1.65)(818,.7)--(818,1.65);
+\draw[{Stealth}-{Stealth},line width=.7pt](0,-.55)--node[fill=white]{$T_{min}=818.0$ ps measured on the extracted circuit ($1.222$ GHz)}(818,-.55);
+\draw[line width=.5pt](804,0)--(840,-.18)node[right,align=left,font=\scriptsize]{28 ps: slower edges and\\wire loads of the real\\circuit};
+\end{tikzpicture}

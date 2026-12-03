@@ -1,0 +1,18 @@
+{
+ "kind": "schematic",
+ "tpd_max_ps": 441.83,
+ "tsetup_ps": 96.73,
+ "thold_ps": -16.14,
+ "tcq_ps": 168.41,
+ "T_ps": 706.97,
+ "fmax_GHz": 1.4145,
+ "Pavg_random_mW": 0.7003,
+ "PDP_random_fJ": 309.43,
+ "EDP_random_fJps": 136713.5,
+ "Pavg_handout_mW": 0.6066,
+ "PDP_handout_fJ": 268.0,
+ "EDP_handout_fJps": 118408.4,
+ "Pavg_mW": 0.7003,
+ "PDP_fJ": 309.43,
+ "fmax_note": "fmax = 1/(tcq + tpd,max + tsetup) from the separately measured D-FF and adder; the simulated clock of the full Fig. 1(i) circuit is in system_*.json"
+}

@@ -1,0 +1,18 @@
+{
+ "name": "base8",
+ "width_lambda": 1089,
+ "height_lambda": 2052,
+ "area_um2": 18100.5,
+ "gates": 0,
+ "blocks": [
+  "cla4",
+  "cla4",
+  "loads8"
+ ],
+ "nets_routed": 27,
+ "wire_length_lambda": 18564,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "layout: 304 transistors, schematic: 304 transistors\nLVS: MATCH",
+ "lvs_ok": true
+}

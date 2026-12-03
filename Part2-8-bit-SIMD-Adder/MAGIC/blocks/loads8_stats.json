@@ -1,0 +1,14 @@
+{
+ "name": "loads8",
+ "width_lambda": 99,
+ "height_lambda": 1683,
+ "area_um2": 1349.6,
+ "gates": 8,
+ "blocks": [],
+ "nets_routed": 8,
+ "wire_length_lambda": 1000,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "(part of a larger layout)",
+ "lvs_ok": null
+}

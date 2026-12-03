@@ -1,0 +1,23 @@
+[dumpfile] "tb_cla4.vcd"
+[sst_width] 1
+[signals_width] 300
+[timestart] 0
+@200
+-V Sai Sravan Kumar Reddy - 2025102033
+-tb_cla4: behavioural vs gate-level model
+@22
+tb_cla4.a[3:0]
+@22
+tb_cla4.b[3:0]
+@28
+tb_cla4.cin
+@22
+tb_cla4.s_beh[3:0]
+@28
+tb_cla4.c_beh
+@22
+tb_cla4.s_str[3:0]
+@28
+tb_cla4.c_str
+@22
+tb_cla4.errors[31:0]

@@ -1,0 +1,81 @@
+timestamp 1796228252
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inv6 inv6_0 1 0 147 0 1 36
+use tspc3_3 tspc3_3_0 1 0 107 0 1 36
+use tspc2_3 tspc2_3_0 1 0 67 0 1 36
+use tspc1_2 tspc1_2_0 1 0 27 0 1 36
+port "d" 1 -1 26 2 29 m2
+port "q" 3 206 206 209 209 m2
+port "clk" 2 -1 206 2 209 m2
+port "vdd" 5 199 228 205 234 m1
+port "gnd" 4 2 0 8 6 m1
+node "d" 3 534.82 -1 26 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 130 90 216 134 0 0 0 0 0 0
+node "qb" 4 229.357 133 93 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 501 324 0 0 0 0 0 0
+node "y" 4 214.995 88 93 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 493 322 0 0 0 0 0 0
+node "xn" 4 214.995 52 93 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 493 322 0 0 0 0 0 0
+node "q" 5 781.523 206 206 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 182 128 371 248 0 0 0 0 0 0
+node "clk" 12 1849.16 -1 206 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 447 296 993 642 0 0 0 0 0 0
+node "vdd" 5 1595.18 199 228 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2436 824 0 0 0 0 0 0 0 0 0 0
+node "gnd" 5 1563.99 2 0 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2388 808 0 0 0 0 0 0 0 0 0 0
+cap "gnd" "d" 11.961
+cap "xn" "y" 45.315
+cap "clk" "gnd" 7.87368
+cap "y" "gnd" 5.59785
+cap "xn" "gnd" 5.59785
+cap "qb" "gnd" 5.65398
+cap "clk" "vdd" 8.706
+cap "q" "vdd" 10.8334
+cap "tspc2_3_0/y" "tspc2_3_0/xn" 7.01697
+cap "tspc2_3_0/xn" "tspc3_3_0/gnd" 0.210357
+cap "tspc1_2_0/d" "tspc2_3_0/xn" 0.308223
+cap "tspc2_3_0/a_13_11#" "tspc2_3_0/xn" 7.602
+cap "tspc2_3_0/xn" "tspc1_2_0/clk" 7.05807
+cap "tspc2_3_0/y" "tspc2_3_0/clk" 0.0601967
+cap "tspc2_3_0/y" "tspc3_3_0/gnd" -4.44089e-16
+cap "tspc1_2_0/d" "tspc3_3_0/gnd" 2.82211
+cap "tspc2_3_0/y" "tspc2_3_0/a_13_11#" 7.61188
+cap "inv6_0/a" "inv6_0/y" 14.9817
+cap "inv6_0/a" "inv6_0/gnd" 0.210577
+cap "tspc3_3_0/y" "inv6_0/gnd" 5.46356
+cap "inv6_0/a" "tspc3_3_0/y" 6.90912
+cap "inv6_0/a" "tspc3_3_0/clk" 3.56899
+cap "inv6_0/a" "tspc3_3_0/a_13_11#" 0.0518753
+cap "tspc3_3_0/a_13_11#" "tspc3_3_0/y" 0.0518753
+cap "tspc2_3_0/clk" "tspc1_2_0/xn" 4.94649
+cap "tspc2_3_0/clk" "tspc3_3_0/vdd" 18.6086
+cap "tspc2_3_0/xn" "tspc3_3_0/vdd" 1.42109e-14
+cap "tspc2_3_0/clk" "tspc2_3_0/y" 0.112727
+cap "tspc2_3_0/clk" "tspc1_2_0/a_13_119#" 0.0790491
+cap "tspc1_2_0/xn" "tspc3_3_0/vdd" 0.209152
+cap "tspc3_3_0/clk" "tspc3_3_0/qb" 1.57096
+cap "tspc3_3_0/clk" "tspc2_3_0/y" 0.0701574
+cap "inv6_0/vdd" "inv6_0/y" 2.98973
+cap "tspc3_3_0/clk" "inv6_0/vdd" 9.08903
+cap "inv6_0/vdd" "tspc2_3_0/y" 0.364088
+cap "inv6_0/a" "inv6_0/y" 0.0641741
+cap "clk" "tspc3_3_0/vdd" 2.83873
+cap "clk" "inv6_0/vdd" 1.46537
+cap "q" "inv6_0/vdd" 0.729232
+merge "inv6_0/y" "q" -624.824 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -152 -105 -40 -27 0 0 0 0 0 0
+merge "inv6_0/gnd" "tspc1_2_0/gnd" -658.579 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -930 -364 0 0 0 0 0 0 0 0 0 0
+merge "tspc1_2_0/gnd" "tspc2_3_0/gnd"
+merge "tspc2_3_0/gnd" "tspc3_3_0/gnd"
+merge "tspc3_3_0/gnd" "gnd"
+merge "tspc3_3_0/clk" "tspc1_2_0/clk" -1721.54 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -447 -296 -195 -141 0 0 0 0 0 0
+merge "tspc1_2_0/clk" "tspc2_3_0/clk"
+merge "tspc2_3_0/clk" "clk"
+merge "inv6_0/vdd" "tspc1_2_0/vdd" -1848.38 0 0 0 0 -1224 -444 0 0 0 0 0 0 0 0 -870 -338 0 0 0 0 0 0 0 0 0 0
+merge "tspc1_2_0/vdd" "tspc2_3_0/vdd"
+merge "tspc2_3_0/vdd" "tspc3_3_0/vdd"
+merge "tspc3_3_0/vdd" "vdd"
+merge "tspc3_3_0/qb" "inv6_0/a" -186.478 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "inv6_0/a" "qb"
+merge "tspc3_3_0/y" "tspc2_3_0/y" -185.645 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "tspc2_3_0/y" "y"
+merge "tspc1_2_0/d" "d" -11.1176 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "tspc1_2_0/xn" "tspc2_3_0/xn" -160.785 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "tspc2_3_0/xn" "xn"

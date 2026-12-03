@@ -1,0 +1,11 @@
+{
+ "N": 11,
+ "T_fo1_ps": 782.63,
+ "d_fo1_ps": 35.57,
+ "T_fo4_ps": 2061.53,
+ "FO4_ps": 93.71,
+ "tau_ps": 19.38,
+ "p_inv": 0.836,
+ "f_fo1_GHz": 1.278,
+ "note": "class method: two ring oscillators -> tau, p_inv"
+}

@@ -1,0 +1,16 @@
+{
+ "rise": {
+  "tcq_ps": 102.42,
+  "tsetup_ps": 70.99,
+  "thold_ps": -64.03
+ },
+ "fall": {
+  "tcq_ps": 168.41,
+  "tsetup_ps": 96.73,
+  "thold_ps": -16.14
+ },
+ "tcq_ps": 168.41,
+ "tsetup_ps": 96.73,
+ "thold_ps": -16.14,
+ "method": "W&H 10.4.2: tsetup/thold = D-clk separation at which tcq grows by 10 %; Q loaded with adder input a0 (heaviest pin); D and clk through the 6x driver"
+}

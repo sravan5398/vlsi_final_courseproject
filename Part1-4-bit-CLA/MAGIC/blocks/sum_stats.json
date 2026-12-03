@@ -1,0 +1,14 @@
+{
+ "name": "sum",
+ "width_lambda": 135,
+ "height_lambda": 837,
+ "area_um2": 915.3,
+ "gates": 4,
+ "blocks": [],
+ "nets_routed": 16,
+ "wire_length_lambda": 6312,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "layout: 24 transistors, schematic: 24 transistors\nLVS: MATCH",
+ "lvs_ok": true
+}

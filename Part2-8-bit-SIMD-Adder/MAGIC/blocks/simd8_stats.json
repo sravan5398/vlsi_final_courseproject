@@ -1,0 +1,19 @@
+{
+ "name": "simd8",
+ "width_lambda": 1314,
+ "height_lambda": 2052,
+ "area_um2": 21840.3,
+ "gates": 0,
+ "blocks": [
+  "cla4",
+  "cla4",
+  "gate",
+  "loads8"
+ ],
+ "nets_routed": 30,
+ "wire_length_lambda": 22764,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "layout: 308 transistors, schematic: 308 transistors\nLVS: MATCH",
+ "lvs_ok": true
+}

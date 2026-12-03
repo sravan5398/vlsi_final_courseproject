@@ -1,0 +1,20 @@
+# synth.ys - Yosys synthesis of both designs (available in the course Docker image:
+#   yosys -s Verilog/synth/synth.ys  from the Part3-Verilog-FPGA folder)
+# Generic gate-level synthesis + statistics, and Xilinx 7-series mapping (LUT count).
+read_verilog Verilog/rtl/cla4_beh.v Verilog/rtl/simd8_beh.v Verilog/rtl/top_regs.v
+hierarchy -top cla4_top
+synth -top cla4_top -flatten
+tee -o Verilog/synth/stat_cla4_generic.txt stat
+design -reset
+read_verilog Verilog/rtl/cla4_beh.v Verilog/rtl/simd8_beh.v Verilog/rtl/top_regs.v
+synth -top simd8_top -flatten
+tee -o Verilog/synth/stat_simd8_generic.txt stat
+design -reset
+read_verilog Verilog/rtl/cla4_beh.v Verilog/rtl/simd8_beh.v Verilog/rtl/top_regs.v
+synth_xilinx -top cla4_top -flatten
+tee -o Verilog/synth/stat_cla4_xilinx.txt stat
+design -reset
+read_verilog Verilog/rtl/cla4_beh.v Verilog/rtl/simd8_beh.v Verilog/rtl/top_regs.v
+synth_xilinx -top simd8_top -flatten
+tee -o Verilog/synth/stat_simd8_xilinx.txt stat
+write_verilog -noattr Verilog/synth/simd8_top_xilinx_netlist.v

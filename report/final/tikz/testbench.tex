@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\ctikzset{logic ports=ieee,logic ports/scale=.55}
+\node[left,align=right](src)at(0,0){ideal PWL source\\(20 ps edge)};\node[not port,fill=cff](d)at(1.3,0){};\draw(src.east)--(d.in);\node[below,align=center,font=\scriptsize]at(1.2,-.35){driver INV $6\times$\\$48\lambda/24\lambda$\\{\itshape same as FF output}};
+\node[blk,minimum width=2.6cm,minimum height=1.9cm](dut)at(5,0){\textbf{CLA4}\\or \textbf{CLA4\_POST}\\(same pins)};
+\draw(d.out)--node[above]{$a_i,b_i,c_0$}(dut.west);\node[not port,fill=cld](l)at(9.1,0){};\draw(dut.east)--node[above]{$s_i,c_4$}(l.in);\draw(l.out)--++(.35,0)node[right]{open};\node[below,align=center,font=\scriptsize]at(9.1,-.35){handout load\\$W_p/W_n=20\lambda/10\lambda$};
+\draw[mos](5,.95)--(5,1.35);\draw[mos](4.6,1.35)--(5.4,1.35);\node[above,align=center]at(5,1.35){own supply source $V_{add}=1.8$ V $\;\rightarrow\;$ only the adder's current is integrated};
+\draw[crit](2.35,-.06)--(2.35,-1.5);\draw[crit](7.2,-.06)--(7.2,-1.5);\draw[crit,{Stealth}-{Stealth}](2.35,-1.4)--node[below,text=black]{$t_{pd}$: 50\,\% of the last changing input $\rightarrow$ 50\,\% of the output}(7.2,-1.4);
+\end{tikzpicture}

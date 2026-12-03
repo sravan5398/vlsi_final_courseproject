@@ -1,0 +1,33 @@
+[dumpfile] "tb_top.vcd"
+[sst_width] 1
+[signals_width] 300
+[timestart] 0
+@200
+-V Sai Sravan Kumar Reddy - 2025102033
+-tb_top
+@28
+tb_top.clk
+@22
+tb_top.a4[3:0]
+@22
+tb_top.b4[3:0]
+@28
+tb_top.c4in
+@22
+tb_top.s4[3:0]
+@28
+tb_top.co4
+@28
+tb_top.mode
+@22
+tb_top.a8[7:0]
+@22
+tb_top.b8[7:0]
+@22
+tb_top.s8[7:0]
+@28
+tb_top.co8
+@28
+tb_top.col8
+@22
+tb_top.errors[31:0]

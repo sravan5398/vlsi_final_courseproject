@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\ctikzset{logic ports=ieee,logic ports/scale=.5}
+\begin{scope}
+\vdd{0}{2.5}\pmm{0}{2}{$c_4^{\prime}$}{48}\pmm{0}{1}{$M$}{48}\draw[mos](-.6,.5)--(1.5,.5)node[gl,right]{$c_{in,1}$};\jn{0}{.5}\jn{.9}{.5}\nm{-.6}{0}{$c_4^{\prime}$}{12}\nm{.9}{0}{$M$}{12}\gnd{-.6}{-.5}\gnd{.9}{-.5}
+\node[align=center]at(.3,-1.4){\textbf{(a) used: one NOR2}\\takes $c_4^{\prime}$ directly, 4 T};
+\end{scope}
+\begin{scope}[shift={(4.1,1)}]
+\node[nand port,fill=white](n)at(1.9,0){};\node[not port,fill=white](i)at(3.3,0){};\node[not port,fill=white](m)at(.1,-.75){};\draw(n.out)--(i.in);\draw(i.out)--++(.15,0)node[right]{$c_{in,1}$};\draw(n.in 1)--(-.75,0|-n.in 1)node[left]{$c_4$};\draw(n.in 2)-|(.8,-.75)--(m.out);\draw(m.in)--(-.75,-.75)node[left]{$M$};
+\node[align=center]at(1.6,-2.4){\textbf{(b) NAND2 + INV}\\needs $c_4$ and $\overline{M}$: two gates\\later than $c_4^{\prime}$, 8 T};
+\end{scope}
+\begin{scope}[shift={(10.1,1)}]
+\node[draw,fill=white,minimum width=.8cm,minimum height=.6cm](t)at(1,0){TG};\draw(-.6,0)node[left]{$c_4$}--(t);\draw(t)--(3,0)node[right]{$c_{in,1}$};\nm{2.3}{-.75}{$M$}{4}\draw[mos](2.3,-.25)--(2.3,0);\jn{2.3}{0}\gnd{2.3}{-1.25}\draw(t.north)--++(0,.35)node[above]{$M,\overline{M}$};
+\node[align=center]at(1.2,-2.4){\textbf{(c) transmission gate + pull-down}\\not restoring: $c_4$ inverter drives\\CLA1 through a series resistance, 5 T};
+\end{scope}
+\end{tikzpicture}

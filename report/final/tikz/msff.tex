@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\ctikzset{logic ports=ieee,logic ports/scale=.42}
+\tikzset{tg/.style={draw,line width=.6pt,minimum width=.62cm,minimum height=.5cm,fill=cff,inner sep=1pt,font=\scriptsize}}
+\newcommand{\iv}[3]{\node[not port,fill=white](#1)at(#2,#3){};}
+\node[tg](t1)at(0,0){TG};\iv{i1}{1.7}{0}\node[tg](t2)at(3.1,0){TG};\iv{i2}{4.8}{0}\iv{i3}{6.4}{0}
+\draw(-.8,0)node[left]{$D$}--(t1);\draw(t1)--(i1.in);\draw(i1.out)--(t2);\draw(t2)--(i2.in);\draw(i2.out)--(i3.in);\draw(i3.out)--++(.25,0)node[right]{$Q$};
+\node[tg](t3)at(1,-.95){TG};\node[not port,fill=white,xscale=-1](i4)at(2,-.95){};\draw(.55,0)|-(t3.west);\fill(.55,0)circle(.04);\draw(t3)--(i4.out);\draw(i4.in)-|(2.5,0);\fill(2.5,0)circle(.04);
+\node[tg](t4)at(4.1,-.95){TG};\node[not port,fill=white,xscale=-1](i5)at(5.1,-.95){};\draw(3.65,0)|-(t4.west);\fill(3.65,0)circle(.04);\draw(t4)--(i5.out);\draw(i5.in)-|(5.55,0);\fill(5.55,0)circle(.04);
+\node[above,font=\scriptsize]at(t1.north){$\phi=0$};\node[above,font=\scriptsize]at(t2.north){$\phi=1$};\node[below,font=\scriptsize]at(t3.south){$\phi=1$};\node[below,font=\scriptsize]at(t4.south){$\phi=0$};
+\end{tikzpicture}

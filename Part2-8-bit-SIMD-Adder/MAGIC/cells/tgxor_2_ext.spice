@@ -1,0 +1,39 @@
+* NGSPICE file created from tgxor_2.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt tgxor_2 gnd vdd seln sel y d
+M1000 y sel d vdd pfet w=1.44u l=0.18u
++  ad=1.62p pd=4.05u as=1.0368p ps=4.32u
+M1001 a_36_11# d y Gnd nfet w=1.44u l=0.18u
++  ad=0.324p pd=1.89u as=0.81p ps=2.61u
+M1002 gnd sel_uq0 a_36_11# Gnd nfet w=1.44u l=0.18u
++  ad=1.1664p pd=4.5u as=0.324p ps=1.89u
+M1003 a_36_119# d y vdd pfet w=2.88u l=0.18u
++  ad=0.648p pd=3.33u as=1.62p ps=4.05u
+M1004 y seln d Gnd nfet w=0.72u l=0.18u
++  ad=0.81p pd=2.61u as=0.5184p ps=2.88u
+M1005 vdd seln_uq0 a_36_119# vdd pfet w=2.88u l=0.18u
++  ad=2.3328p pd=7.38u as=0.648p ps=3.33u
+C0 d seln_uq0 0.11032f
+C1 vdd seln_uq0 0.05125f
+C2 gnd sel_uq0 0.00189f
+C3 gnd d 0.0011f
+C4 d sel 0.11039f
+C5 vdd sel 0.08391f
+C6 a_36_119# y 0
+C7 gnd seln 0
+C8 gnd a_36_11# 0
+C9 d y 0.15246f
+C10 vdd y 0.02947f
+C11 vdd a_36_119# 0
+C12 seln y 0.08103f
+C13 d sel_uq0 0.06761f
+C14 vdd d 0.10095f
+C15 a_36_11# y 0
+C16 seln_uq0 y 0
+C17 d seln 0.09754f
+C18 gnd y 0
+C19 sel y 0.09055f
+.ends
+

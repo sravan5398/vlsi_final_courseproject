@@ -1,0 +1,14 @@
+{
+ "name": "gate",
+ "width_lambda": 117,
+ "height_lambda": 234,
+ "area_um2": 221.8,
+ "gates": 1,
+ "blocks": [],
+ "nets_routed": 3,
+ "wire_length_lambda": 490,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "layout: 4 transistors, schematic: 4 transistors\nLVS: MATCH",
+ "lvs_ok": true
+}

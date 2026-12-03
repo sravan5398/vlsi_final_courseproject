@@ -1,0 +1,9 @@
+{
+ "kind": "post",
+ "Tmin_ps": 818.0,
+ "fclk_real_GHz": 1.2225,
+ "vectors": 47,
+ "errors_at_Tmin_plus_2pct": 0,
+ "P_system_mW_at_Tmin": 3.1354,
+ "note": "real registered clock: includes tcq + adder + tsetup of the real flip-flops and the clock buffer"
+}

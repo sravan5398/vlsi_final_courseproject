@@ -1,0 +1,27 @@
+# simulation outputs that every deck / testbench writes again when it is run
+*.dat
+*.vcd
+*.vvp
+*.raw
+# Vivado outputs (created by Part3-Verilog-FPGA/FPGA-gate-level/scripts/*.tcl)
+Part3-Verilog-FPGA/FPGA-gate-level/build/
+Part3-Verilog-FPGA/FPGA-gate-level/vivado/
+*.jou
+*.log
+# generated page used only to make the PDF
+report/short/report.html
+report/report.html
+# Vivado tool folders of the HDMI projects (rebuilt when the .xpr is opened)
+Part3-Verilog-FPGA/vivado-projects/*/*.cache/
+Part3-Verilog-FPGA/vivado-projects/*/*.hw/
+Part3-Verilog-FPGA/vivado-projects/*/*.sim/
+Part3-Verilog-FPGA/vivado-projects/*/*.ip_user_files/
+.Xil/
+# LaTeX build files
+*.aux
+*.toc
+*.out
+*.synctex.gz
+# macOS copy residue
+._*
+.DS_Store

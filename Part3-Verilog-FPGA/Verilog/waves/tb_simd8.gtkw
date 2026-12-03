@@ -1,0 +1,33 @@
+[dumpfile] "tb_simd8.vcd"
+[sst_width] 1
+[signals_width] 300
+[timestart] 0
+@200
+-V Sai Sravan Kumar Reddy - 2025102033
+-tb_simd8
+@28
+tb_simd8.mode
+@22
+tb_simd8.a[7:0]
+@22
+tb_simd8.b[7:0]
+@28
+tb_simd8.cin
+@22
+tb_simd8.s_b[7:0]
+@28
+tb_simd8.co_b
+@28
+tb_simd8.col_b
+@22
+tb_simd8.s_s[7:0]
+@28
+tb_simd8.co_s
+@28
+tb_simd8.col_s
+@22
+tb_simd8.s_base[7:0]
+@28
+tb_simd8.co_base
+@22
+tb_simd8.errors[31:0]

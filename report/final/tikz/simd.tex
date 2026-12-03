@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\ctikzset{logic ports=ieee,logic ports/scale=.7}
+\node[blk,minimum width=3.4cm,minimum height=2.1cm](c1)at(0,0){\textbf{CLA1}\\bits 7:4\\144 T};\node[blk,minimum width=3.4cm,minimum height=2.1cm](c0)at(9,0){\textbf{CLA0}\\bits 3:0\\144 T};
+\foreach\c/\r in{c1/{7:4},c0/{3:0}}{\draw[arr](\c.north)++(-.8,.8)node[above]{$A_{\r}$}--++(0,-.8);\draw[arr](\c.north)++(.8,.8)node[above]{$B_{\r}$}--++(0,-.8);\draw[arr](\c.south)--++(0,-.75)node[below]{$S_{\r}$};}
+\draw[arr](12.2,0)node[right]{$C_{in,0}$}--(c0.east);\draw[arr](c1.west)--++(-1,0)node[left]{$C_{out}$};
+\node[nor port,xscale=-1,fill=ccy](g)at(4,0){};\draw(g.in 1)--(g.in 1-|c0.west)node[pos=.55,above]{$c_4^{\prime}$};\draw[arr](g.out)--node[above]{$c_{in,1}$}(c1.east);
+\draw(g.in 2)--++(.35,0)--++(0,-1.15)node[below]{SIMD\_MODE};
+\node[align=center,font=\scriptsize,text=accent]at(4,.85){carry-gating cell\\NOR2 $3\times$, 4 T};
+\draw[arr](7.3,-.75)--++(-.9,0)node[left]{$c_{out,lo}$};
+\end{tikzpicture}

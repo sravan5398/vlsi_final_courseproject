@@ -1,0 +1,41 @@
+magic
+tech scmos
+timestamp 1796228255
+<< metal1 >>
+rect 2 42 8 234
+rect 109 198 115 234
+rect 36 192 115 198
+rect 2 36 76 42
+rect 2 0 8 36
+rect 109 0 115 192
+<< metal2 >>
+rect -1 206 61 209
+rect 75 206 119 209
+rect -1 26 43 29
+<< m3contact >>
+rect 61 205 66 210
+rect 70 205 75 210
+rect 69 93 74 98
+rect 43 25 48 30
+<< metal3 >>
+rect 62 119 65 205
+rect 61 111 66 119
+rect 71 98 74 205
+rect 44 75 51 83
+rect 44 30 47 75
+use nor2_3  nor2_3_0 ../cells
+timestamp 1796228248
+transform 1 0 36 0 1 36
+box -3 0 43 165
+<< labels >>
+rlabel metal2 -1 26 2 29 0 c4n
+port 1 nsew
+rlabel metal2 -1 206 2 209 0 simd_mode
+port 2 nsew
+rlabel metal2 116 206 119 209 0 cin1
+port 3 nsew
+rlabel metal1 2 0 8 6 0 gnd
+port 4 nsew
+rlabel metal1 109 228 115 234 0 vdd
+port 5 nsew
+<< end >>

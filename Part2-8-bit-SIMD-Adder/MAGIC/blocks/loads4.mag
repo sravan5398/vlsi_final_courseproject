@@ -1,0 +1,70 @@
+magic
+tech scmos
+timestamp 1796228255
+<< metal1 >>
+rect 2 42 8 234
+rect 226 198 232 234
+rect 36 192 232 198
+rect 2 36 190 42
+rect 2 0 8 36
+rect 226 0 232 192
+<< metal2 >>
+rect 12 206 151 209
+rect -1 26 43 29
+rect 21 17 88 20
+rect 30 8 133 11
+<< m3contact >>
+rect 7 205 12 210
+rect 151 205 156 210
+rect 43 25 48 30
+rect 16 16 21 21
+rect 88 16 93 21
+rect 25 7 30 12
+rect 133 7 138 12
+<< metal3 >>
+rect 8 83 11 205
+rect -1 80 11 83
+rect 44 75 51 83
+rect 89 75 94 83
+rect 132 75 137 83
+rect -1 62 29 65
+rect -1 44 20 47
+rect 17 21 20 44
+rect 26 12 29 62
+rect 44 30 47 75
+rect 89 21 92 75
+rect 134 12 137 75
+rect 152 29 155 205
+rect 175 75 182 83
+rect 179 29 182 75
+rect 152 26 182 29
+use inv2p5  inv2p5_0 ../cells
+timestamp 1796228248
+transform 1 0 36 0 1 36
+box -3 0 28 165
+use inv2p5  inv2p5_1
+timestamp 1796228248
+transform 1 0 79 0 1 36
+box -3 0 28 165
+use inv2p5  inv2p5_2
+timestamp 1796228248
+transform 1 0 122 0 1 36
+box -3 0 28 165
+use inv2p5  inv2p5_3
+timestamp 1796228248
+transform 1 0 165 0 1 36
+box -3 0 28 165
+<< labels >>
+rlabel metal2 -1 26 2 29 0 s0
+port 1 nsew
+rlabel metal3 -1 44 2 47 0 s1
+port 2 nsew
+rlabel metal3 -1 62 2 65 0 s2
+port 3 nsew
+rlabel metal3 -1 80 2 83 0 s3
+port 4 nsew
+rlabel metal1 2 0 8 6 0 gnd
+port 5 nsew
+rlabel metal1 226 228 232 234 0 vdd
+port 6 nsew
+<< end >>

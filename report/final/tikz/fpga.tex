@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\tikzset{b/.style={draw,line width=.6pt,align=center,inner sep=3pt,fill=white,rounded corners=1.5pt}}
+\node[b,fill=cld](sw)at(0,1.5){switches: $A$, $B$\\BTN0: $C_{in}$};\node[b,fill=cld](bt)at(0,-.6){BTN1: SIMD\_MODE\\BTN2: slow / 1 MHz\\BTN3: test mode};
+\node[b](gen)at(3.6,1.5){vector source\\manual / ROM /\\counter};\node[b](ck)at(3.6,-.6){debounce +\\clock divider};
+\node[ffn,minimum width=.8cm,minimum height=1.7cm](r1)at(6,1.5){input\\regs};\node[blk,minimum height=1.7cm,text width=1.7cm](ad)at(8.2,1.5){\textbf{CLA4}\\or\\\textbf{SIMD8}};\node[ffn,minimum width=.8cm,minimum height=1.7cm](r2)at(10.4,1.5){output\\regs};
+\node[b](mod)at(8.2,-.6){reference $a+b+c_{in}$\\(2-stage delay)};\node[b,fill=csm](cmp)at(11,-.6){compare\\$\rightarrow$ \texttt{err}/OK};
+\node[b](sc)at(13.2,1.5){capture memory\\(waveform\\recorder)};
+\node[b,fill=cpg](out)at(13.8,-.6){HDMI timing diagram\\7-segment, 16 LEDs\\probe / PMOD pins};
+\draw[arr](sw)--(gen);\draw[arr](bt)--(ck);\draw[arr](gen)--(r1);\draw[arr](r1)--(ad);\draw[arr](ad)--(r2);\draw[arr](r2)--(sc);\draw[arr](sc.south)++(0.2,0)--(out.north-|13.4,0);\draw[arr](ck)--(gen);
+\draw[arr](5.25,1.5)--(5.25,.35)-|(mod.north);\fill(5.25,1.5)circle(.045);\draw[arr](mod)--(cmp);\draw[arr](11.5,1.5)--(11.5,-.1);\fill(11.5,1.5)circle(.045);\draw[arr](cmp)--(out);
+\node[font=\scriptsize,text=accent]at(5.2,-.75){clk\_adder};\draw[arr,dashed](ck.east)--++(1.2,0);
+\end{tikzpicture}

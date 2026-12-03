@@ -1,0 +1,37 @@
+* NGSPICE file created from oai21_1.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt oai21_1 gnd vdd b a c y
+M1000 y b x Gnd nfet w=0.72u l=0.18u
++  ad=0.4212p pd=1.89u as=0.5184p ps=2.88u
+M1001 x a y Gnd nfet w=0.72u l=0.18u
++  ad=0.4212p pd=1.89u as=0.4212p ps=1.89u
+M1002 y a a_13_135# vdd pfet w=1.44u l=0.18u
++  ad=0.81p pd=2.61u as=0.8424p ps=2.61u
+M1003 gnd c x Gnd nfet w=0.72u l=0.18u
++  ad=0.5832p pd=3.06u as=0.4212p ps=1.89u
+M1004 a_13_135# b vdd vdd pfet w=1.44u l=0.18u
++  ad=0.8424p pd=2.61u as=1.0368p ps=4.32u
+M1005 vdd c y vdd pfet w=0.72u l=0.18u
++  ad=0.5832p pd=3.06u as=0.81p ps=2.61u
+C0 vdd c 0.10082f
+C1 y x 0.0089f
+C2 a vdd 0.08391f
+C3 x gnd 0
+C4 vdd b 0.08496f
+C5 y c 0.01953f
+C6 y vdd 0.05048f
+C7 y a 0.1094f
+C8 c gnd 0.00189f
+C9 a gnd 0
+C10 y b 0.08768f
+C11 b gnd 0
+C12 y gnd 0
+C13 a_13_135# vdd 0
+C14 c x 0.00657f
+C15 a x 0.00658f
+C16 x b 0.01503f
+C17 y a_13_135# 0
+.ends
+

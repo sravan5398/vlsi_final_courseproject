@@ -1,0 +1,120 @@
+magic
+tech scmos
+timestamp 1796228248
+<< nwell >>
+rect -3 97 58 165
+<< ntransistor >>
+rect 11 11 13 27
+rect 26 11 28 27
+rect 41 11 43 19
+<< ptransistor >>
+rect 11 119 13 151
+rect 26 119 28 151
+rect 41 119 43 151
+<< ndiffusion >>
+rect 3 15 11 27
+rect 7 11 11 15
+rect 13 11 26 27
+rect 28 23 33 27
+rect 37 23 40 27
+rect 28 19 40 23
+rect 28 11 41 19
+rect 43 15 52 19
+rect 43 11 48 15
+<< pdiffusion >>
+rect 3 123 11 151
+rect 7 119 11 123
+rect 13 123 26 151
+rect 13 119 18 123
+rect 22 119 26 123
+rect 28 123 41 151
+rect 28 119 33 123
+rect 37 119 41 123
+rect 43 147 48 151
+rect 43 119 52 147
+<< ndcontact >>
+rect 3 11 7 15
+rect 33 23 37 27
+rect 48 11 52 15
+<< pdcontact >>
+rect 3 119 7 123
+rect 18 119 22 123
+rect 33 119 37 123
+rect 48 147 52 151
+<< psubstratepcontact >>
+rect 4 1 8 5
+rect 20 1 24 5
+rect 36 1 40 5
+<< nsubstratencontact >>
+rect 4 157 8 161
+rect 20 157 24 161
+rect 36 157 40 161
+<< polysilicon >>
+rect 11 151 13 154
+rect 26 151 28 154
+rect 41 151 43 154
+rect 11 52 13 119
+rect 26 70 28 119
+rect 11 27 13 48
+rect 26 27 28 66
+rect 41 52 43 119
+rect 41 19 43 48
+rect 11 8 13 11
+rect 26 8 28 11
+rect 41 8 43 11
+<< polycontact >>
+rect 25 66 29 70
+rect 10 48 14 52
+rect 40 48 44 52
+<< metal1 >>
+rect 0 161 55 162
+rect 0 157 4 161
+rect 8 157 20 161
+rect 24 157 36 161
+rect 40 157 55 161
+rect 0 156 55 157
+rect 48 151 52 156
+rect 3 89 7 119
+rect 18 62 22 119
+rect 33 89 37 119
+rect 25 70 29 75
+rect 10 44 14 48
+rect 33 27 37 57
+rect 40 44 44 48
+rect 3 6 7 11
+rect 48 6 52 11
+rect 0 5 55 6
+rect 0 1 4 5
+rect 8 1 20 5
+rect 24 1 36 5
+rect 40 1 55 5
+rect 0 0 55 1
+<< m2contact >>
+rect 3 84 8 89
+rect 33 84 38 89
+rect 18 57 23 62
+rect 33 57 38 62
+<< metal2 >>
+rect 8 84 33 89
+rect 2 57 18 62
+rect 23 57 33 62
+rect 38 57 53 62
+<< m123contact >>
+rect 25 75 30 80
+rect 10 39 15 44
+rect 40 39 45 44
+<< labels >>
+rlabel metal1 0 0 55 6 0 gnd
+port 1 nsew
+rlabel metal1 0 156 55 162 0 vdd
+port 2 nsew
+rlabel metal3 10 39 15 44 0 b
+port 3 nsew
+rlabel metal3 25 75 30 80 0 a
+port 4 nsew
+rlabel metal3 40 39 45 44 0 c
+port 5 nsew
+rlabel metal2 2 57 53 62 0 y
+port 6 nsew
+rlabel metal2 3 84 38 89 0 m
+<< end >>

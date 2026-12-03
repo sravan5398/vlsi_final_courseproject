@@ -1,0 +1,41 @@
+[dumpfile] "tb_fpga.vcd"
+[sst_width] 1
+[signals_width] 300
+[timestart] 0
+@200
+-V Sai Sravan Kumar Reddy - 2025102033
+-tb_fpga: Boolean Board tops (self-test, manual, fault)
+-CLA4 board
+@22
+tb_fpga.sw4[15:0]
+@24
+tb_fpga.cla4.phase[1:0]
+@22
+tb_fpga.cla4.ra[3:0]
+tb_fpga.cla4.rb[3:0]
+@28
+tb_fpga.cla4.rc
+@22
+tb_fpga.cla4.rs[3:0]
+@28
+tb_fpga.cla4.rco
+tb_fpga.cla4.err
+tb_fpga.cla4f.err
+@200
+-SIMD8 board
+@22
+tb_fpga.sw8[15:0]
+@24
+tb_fpga.simd.phase[1:0]
+@28
+tb_fpga.simd.rm
+@22
+tb_fpga.simd.ra[7:0]
+tb_fpga.simd.rb[7:0]
+tb_fpga.simd.rs[7:0]
+@28
+tb_fpga.simd.rcolo
+tb_fpga.simd.cin_hi
+tb_fpga.simd.rco
+tb_fpga.simd.err
+tb_fpga.simdf.err

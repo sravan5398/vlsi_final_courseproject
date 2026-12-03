@@ -1,0 +1,14 @@
+{
+ "name": "loads4",
+ "width_lambda": 234,
+ "height_lambda": 234,
+ "area_um2": 443.5,
+ "gates": 4,
+ "blocks": [],
+ "nets_routed": 4,
+ "wire_length_lambda": 1412,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "(part of a larger layout)",
+ "lvs_ok": null
+}

@@ -1,0 +1,127 @@
+magic
+tech scmos
+timestamp 1796228255
+<< metal1 >>
+rect 2 1491 8 1683
+rect 91 1647 97 1683
+rect 36 1641 97 1647
+rect 2 1485 61 1491
+rect 2 1284 8 1485
+rect 91 1440 97 1641
+rect 36 1434 97 1440
+rect 2 1278 61 1284
+rect 2 1077 8 1278
+rect 91 1233 97 1434
+rect 36 1227 97 1233
+rect 2 1071 61 1077
+rect 2 870 8 1071
+rect 91 1026 97 1227
+rect 36 1020 97 1026
+rect 2 864 61 870
+rect 2 663 8 864
+rect 91 819 97 1020
+rect 36 813 97 819
+rect 2 657 61 663
+rect 2 456 8 657
+rect 91 612 97 813
+rect 36 606 97 612
+rect 2 450 61 456
+rect 2 249 8 450
+rect 91 405 97 606
+rect 36 399 97 405
+rect 2 243 61 249
+rect 2 42 8 243
+rect 91 198 97 399
+rect 36 192 97 198
+rect 2 36 61 42
+rect 2 0 8 36
+rect 91 0 97 192
+<< metal2 >>
+rect -1 1475 43 1478
+rect -1 1268 43 1271
+rect -1 1061 43 1064
+rect -1 854 43 857
+rect -1 647 43 650
+rect -1 440 43 443
+rect -1 233 43 236
+rect -1 26 43 29
+<< m3contact >>
+rect 43 1474 48 1479
+rect 43 1267 48 1272
+rect 43 1060 48 1065
+rect 43 853 48 858
+rect 43 646 48 651
+rect 43 439 48 444
+rect 43 232 48 237
+rect 43 25 48 30
+<< metal3 >>
+rect 44 1524 51 1532
+rect 44 1479 47 1524
+rect 44 1317 51 1325
+rect 44 1272 47 1317
+rect 44 1110 51 1118
+rect 44 1065 47 1110
+rect 44 903 51 911
+rect 44 858 47 903
+rect 44 696 51 704
+rect 44 651 47 696
+rect 44 489 51 497
+rect 44 444 47 489
+rect 44 282 51 290
+rect 44 237 47 282
+rect 44 75 51 83
+rect 44 30 47 75
+use inv2p5  inv2p5_0 ../cells
+timestamp 1796228248
+transform 1 0 36 0 1 36
+box -3 0 28 165
+use inv2p5  inv2p5_1
+timestamp 1796228248
+transform 1 0 36 0 1 243
+box -3 0 28 165
+use inv2p5  inv2p5_2
+timestamp 1796228248
+transform 1 0 36 0 1 450
+box -3 0 28 165
+use inv2p5  inv2p5_3
+timestamp 1796228248
+transform 1 0 36 0 1 657
+box -3 0 28 165
+use inv2p5  inv2p5_4
+timestamp 1796228248
+transform 1 0 36 0 1 864
+box -3 0 28 165
+use inv2p5  inv2p5_5
+timestamp 1796228248
+transform 1 0 36 0 1 1071
+box -3 0 28 165
+use inv2p5  inv2p5_6
+timestamp 1796228248
+transform 1 0 36 0 1 1278
+box -3 0 28 165
+use inv2p5  inv2p5_7
+timestamp 1796228248
+transform 1 0 36 0 1 1485
+box -3 0 28 165
+<< labels >>
+rlabel metal2 -1 26 2 29 0 s0
+port 1 nsew
+rlabel metal2 -1 233 2 236 0 s1
+port 2 nsew
+rlabel metal2 -1 440 2 443 0 s2
+port 3 nsew
+rlabel metal2 -1 647 2 650 0 s3
+port 4 nsew
+rlabel metal2 -1 854 2 857 0 s4
+port 5 nsew
+rlabel metal2 -1 1061 2 1064 0 s5
+port 6 nsew
+rlabel metal2 -1 1268 2 1271 0 s6
+port 7 nsew
+rlabel metal2 -1 1475 2 1478 0 s7
+port 8 nsew
+rlabel metal1 2 0 8 6 0 gnd
+port 9 nsew
+rlabel metal1 91 1677 97 1683 0 vdd
+port 10 nsew
+<< end >>

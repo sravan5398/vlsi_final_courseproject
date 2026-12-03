@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\node[ffn,minimum width=1.15cm,minimum height=3cm](fi)at(0,0){9\\TSPC\\D-FFs};
+\node[blk,minimum height=3cm,text width=3.25cm](pg)at(3.55,0){\textbf{P/G block}\\[2pt]90 T\\[3pt]$g_i^{\prime}=\overline{a_ib_i}$,\; $t_i^{\prime}=\overline{a_i+b_i}$\\[2pt]$p_i=a_i\oplus b_i$,\; $p_i^{\prime}$\\[2pt]$c_1^{\prime}=\overline{\mathrm{MAJ}(a_0,b_0,c_0)}$};
+\node[blk,minimum height=3cm,text width=2.9cm](cla)at(7.95,0){\textbf{CLA block}\\[2pt]30 T\\[3pt]$c_2,\;c_3^{\prime}$\\[2pt]$G_{32},\;T_{32}$\\[2pt]$c_4^{\prime},\;c_4$};
+\node[blk,minimum height=3cm,text width=1.9cm](sm)at(11.6,0){\textbf{Sum block}\\[2pt]24 T\\[3pt]4 TG-XORs\\[2pt]$s_i=p_i\oplus c_i$};
+\node[ffn,minimum width=1.15cm,minimum height=3cm](fo)at(14.5,0){5\\TSPC\\D-FFs};
+\draw[arr](-1.75,.7)node[left]{$A_{3:0}$}--(fi.west|-0,.7);\draw[arr](-1.75,0)node[left]{$B_{3:0}$}--(fi.west);\draw[arr](-1.75,-.7)node[left]{$C_0$}--(fi.west|-0,-.7);
+\draw[arr](fi)--node[above]{$a,b,c_0$}(pg);\draw[arr](pg.east|-0,.5)--node[above]{$g^{\prime},t^{\prime}$}(cla.west|-0,.5);\draw[arr,crit](pg.east|-0,-.4)--node[above,text=black]{$c_1^{\prime}$}(cla.west|-0,-.4);
+\draw[arr,crit](cla)--node[above,text=black]{$c_i$}(sm);\draw[arr](sm)--node[above]{$s_i,c_4$}(fo);
+\draw[arr](pg.south)--++(0,-.4)-|node[pos=.25,below]{$p_i,\;p_i^{\prime}$ (early, off the critical path)}(sm.south);
+\draw[arr](fo.east|-0,.5)--++(.6,0)node[right]{$S_{3:0}$};\draw[arr](fo.east|-0,-.5)--++(.6,0)node[right]{$C_4$};
+\draw[mos](0,2.1)node[above]{$clk$}--(0,1.5)(0,1.9)--(14.5,1.9)--(14.5,1.5);\fill(0,1.9)circle(.05);
+\draw[arr](13.1,0)--(13.1,-2.15);\fill(13.1,0)circle(.05);\node[draw,fill=cld,align=center,inner sep=3pt]at(13.1,-2.5){load inverter $20\lambda/10\lambda$};
+\end{tikzpicture}

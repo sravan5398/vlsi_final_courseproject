@@ -1,0 +1,14 @@
+{
+ "name": "dff",
+ "width_lambda": 207,
+ "height_lambda": 234,
+ "area_um2": 392.3,
+ "gates": 4,
+ "blocks": [],
+ "nets_routed": 6,
+ "wire_length_lambda": 1307,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "layout: 11 transistors, schematic: 11 transistors\nLVS: MATCH",
+ "lvs_ok": true
+}

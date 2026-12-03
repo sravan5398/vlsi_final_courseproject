@@ -1,0 +1,28 @@
+* NGSPICE file created from gate.ext - technology: scmos
+
+.subckt gate c4n simd_mode cin1 gnd vdd
+M1000 cin1 c4n gnd Gnd nfet w=1.08u l=0.18u
++  ad=0.6318p pd=2.25u as=0.7776p ps=3.6u
+M1001 gnd simd_mode cin1 Gnd nfet w=1.08u l=0.18u
++  ad=0.8748p pd=3.78u as=0.6318p ps=2.25u
+M1002 vdd simd_mode nor2_3_0/a_13_103# vdd pfet w=4.32u l=0.18u
++  ad=3.4992p pd=10.26u as=2.5272p ps=5.49u
+M1003 nor2_3_0/a_13_103# c4n cin1 vdd pfet w=4.32u l=0.18u
++  ad=2.5272p pd=5.49u as=3.1104p ps=10.08u
+C0 vdd c4n 0.01999f
+C1 gnd c4n 0.01841f
+C2 simd_mode nor2_3_0/a_13_103# 0
+C3 nor2_3_0/a_13_103# vdd 0
+C4 cin1 c4n 0.09696f
+C5 simd_mode vdd 0.0319f
+C6 gnd simd_mode 0.00977f
+C7 cin1 nor2_3_0/a_13_103# 0
+C8 simd_mode cin1 0.10079f
+C9 cin1 vdd 0.03672f
+C10 gnd cin1 0
+C11 gnd 0 1.18231f
+C12 cin1 0 1.11381f
+C13 simd_mode 0 0.69407f
+C14 c4n 0 1.28319f
+C15 vdd 0 4.28426f
+.ends

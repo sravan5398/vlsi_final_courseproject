@@ -1,0 +1,59 @@
+* NGSPICE file created from majm_3.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt majm_3 gnd vdd b a c y
+M1000 a_13_11# b gnd Gnd nfet w=2.16u l=0.18u
++  ad=0.486p pd=2.61u as=1.5552p ps=5.76u
+M1001 y a a_13_103# vdd pfet w=4.32u l=0.18u
++  ad=2.5272p pd=5.49u as=0.972p ps=4.77u
+M1002 kn c y Gnd nfet w=2.16u l=0.18u
++  ad=1.2636p pd=3.33u as=1.2636p ps=3.33u
+M1003 gnd a_uq0 kn Gnd nfet w=2.16u l=0.18u
++  ad=1.2636p pd=3.33u as=1.2636p ps=3.33u
+M1004 vdd a_uq0 kp vdd pfet w=4.32u l=0.18u
++  ad=2.5272p pd=5.49u as=2.5272p ps=5.49u
+M1005 kp c y vdd pfet w=4.32u l=0.18u
++  ad=2.5272p pd=5.49u as=2.5272p ps=5.49u
+M1006 y a a_13_11# Gnd nfet w=2.16u l=0.18u
++  ad=1.2636p pd=3.33u as=0.486p ps=2.61u
+M1007 kn b_uq0 gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.7496p pd=5.94u as=1.2636p ps=3.33u
+M1008 a_13_103# b vdd vdd pfet w=4.32u l=0.18u
++  ad=0.972p pd=4.77u as=3.1104p ps=10.08u
+M1009 kp b_uq0 vdd vdd pfet w=4.32u l=0.18u
++  ad=3.4992p pd=10.26u as=2.5272p ps=5.49u
+C0 y a_13_11# 0
+C1 kp a_uq0 0.01141f
+C2 gnd b_uq0 0.00201f
+C3 vdd b_uq0 0.02104f
+C4 y b_uq0 0.0017f
+C5 kn b_uq0 0.01061f
+C6 gnd b 0.00201f
+C7 c gnd 0
+C8 kp b_uq0 0.00357f
+C9 vdd a_13_103# 0
+C10 gnd y 0
+C11 y a_13_103# 0
+C12 vdd b 0.02045f
+C13 kn gnd 0
+C14 vdd c 0.01999f
+C15 y b 0.0017f
+C16 c y 0.10775f
+C17 a_uq0 gnd 0.00189f
+C18 kn c 0.00214f
+C19 vdd y 0.00848f
+C20 kn y 0
+C21 a_uq0 vdd 0.02091f
+C22 gnd a 0
+C23 a_uq0 y 0.00186f
+C24 a b 0.17539f
+C25 a_uq0 kn 0.00393f
+C26 vdd a 0.0194f
+C27 y a 0.09644f
+C28 kp c 0.00234f
+C29 gnd a_13_11# 0
+C30 kp vdd 0.023f
+C31 kp y 0
+.ends
+

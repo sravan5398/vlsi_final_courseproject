@@ -1,0 +1,194 @@
+magic
+tech scmos
+timestamp 1796228255
+<< metal1 >>
+rect 2 249 8 432
+rect 244 405 250 432
+rect 36 399 250 405
+rect 2 243 199 249
+rect 2 33 8 243
+rect 244 189 250 399
+rect 36 183 250 189
+rect 2 27 214 33
+rect 2 0 8 27
+rect 244 0 250 183
+<< metal2 >>
+rect 66 413 97 416
+rect 102 413 133 416
+rect 138 413 241 416
+rect -1 251 11 254
+rect 8 245 11 251
+rect 242 251 254 254
+rect 242 245 245 251
+rect 8 242 20 245
+rect 17 236 20 242
+rect 233 242 245 245
+rect -1 233 11 236
+rect 17 233 43 236
+rect 8 227 11 233
+rect 233 236 236 242
+rect 174 233 236 236
+rect 242 233 254 236
+rect 8 224 79 227
+rect 242 227 245 233
+rect 93 224 245 227
+rect -1 215 146 218
+rect 21 206 133 209
+rect 143 209 146 215
+rect 192 215 254 218
+rect 143 206 196 209
+rect -1 197 61 200
+rect 84 197 106 200
+rect 120 197 187 200
+rect -1 17 79 20
+rect 120 17 187 20
+rect 21 8 142 11
+<< m3contact >>
+rect 61 412 66 417
+rect 97 412 102 417
+rect 133 412 138 417
+rect 241 412 246 417
+rect 84 300 89 305
+rect 153 300 158 305
+rect 176 300 181 305
+rect 43 232 48 237
+rect 169 232 174 237
+rect 79 223 84 228
+rect 88 223 93 228
+rect 16 205 21 210
+rect 133 205 138 210
+rect 187 214 192 219
+rect 196 205 201 210
+rect 61 196 66 201
+rect 79 196 84 201
+rect 106 196 111 201
+rect 115 196 120 201
+rect 187 196 192 201
+rect 79 93 84 98
+rect 144 93 149 98
+rect 186 84 191 89
+rect 79 16 84 21
+rect 115 16 120 21
+rect 187 16 192 21
+rect 16 7 21 12
+rect 142 7 147 12
+<< metal3 >>
+rect 62 326 65 412
+rect 61 318 66 326
+rect 44 282 51 290
+rect 76 282 83 290
+rect 44 237 47 282
+rect 80 228 83 282
+rect 89 228 92 305
+rect 98 209 101 412
+rect 134 326 137 412
+rect 242 344 245 412
+rect 242 341 254 344
+rect 130 318 137 326
+rect 158 300 164 305
+rect 115 282 120 290
+rect 143 282 150 290
+rect 53 206 92 209
+rect 98 206 110 209
+rect 17 182 20 205
+rect 53 200 56 206
+rect -1 179 20 182
+rect 26 197 56 200
+rect 26 74 29 197
+rect 89 200 92 206
+rect 107 201 110 206
+rect 116 201 119 282
+rect 89 197 101 200
+rect 62 119 65 196
+rect 61 111 66 119
+rect 80 98 83 196
+rect -1 71 29 74
+rect 44 75 51 83
+rect 76 75 83 83
+rect -1 53 29 56
+rect -1 35 20 38
+rect 17 12 20 35
+rect 26 20 29 53
+rect 44 20 47 75
+rect 80 21 83 75
+rect 26 17 47 20
+rect 98 20 101 197
+rect 134 119 137 205
+rect 130 111 137 119
+rect 143 98 146 282
+rect 161 227 164 300
+rect 170 300 176 305
+rect 170 237 173 300
+rect 184 282 191 290
+rect 188 227 191 282
+rect 161 224 191 227
+rect 188 219 191 224
+rect 143 93 144 98
+rect 188 89 191 196
+rect 197 110 200 205
+rect 197 102 204 110
+rect 115 75 120 83
+rect 143 75 150 83
+rect 116 21 119 75
+rect 98 17 115 20
+rect 143 12 146 75
+rect 184 66 191 74
+rect 188 21 191 66
+use aoi21_2  aoi21_2_0 ../cells
+timestamp 1796228248
+transform 1 0 105 0 1 243
+box -3 0 58 165
+use aoi21_3  aoi21_3_0 ../cells
+timestamp 1796228248
+transform 1 0 36 0 1 243
+box -3 0 58 165
+use inv1p5  inv1p5_0 ../cells
+timestamp 1796228248
+transform 1 0 174 0 1 243
+box -3 0 28 165
+use nor2_1  nor2_1_0 ../cells
+timestamp 1796228248
+transform 1 0 174 0 1 27
+box -3 0 43 165
+use oai21_1  oai21_1_0 ../cells
+timestamp 1796228249
+transform 1 0 105 0 1 27
+box -3 0 58 165
+use oai21_3  oai21_3_0 ../cells
+timestamp 1796228249
+transform 1 0 36 0 1 27
+box -3 0 58 165
+<< labels >>
+rlabel metal2 -1 197 2 200 0 c1n
+port 1 nsew
+rlabel metal2 -1 17 2 20 0 gn1
+port 2 nsew
+rlabel metal3 -1 179 2 182 0 gn2
+port 3 nsew
+rlabel metal3 -1 35 2 38 0 gn3
+port 4 nsew
+rlabel metal3 -1 53 2 56 0 tn1
+port 5 nsew
+rlabel metal2 -1 215 2 218 0 tn2
+port 6 nsew
+rlabel metal3 -1 71 2 74 0 tn3
+port 7 nsew
+rlabel metal2 -1 233 2 236 0 g2
+port 8 nsew
+rlabel metal2 -1 251 2 254 0 t2
+port 9 nsew
+rlabel metal3 251 341 254 344 0 c2
+port 10 nsew
+rlabel metal2 251 233 254 236 0 c3n
+port 11 nsew
+rlabel metal2 251 215 254 218 0 c4n
+port 12 nsew
+rlabel metal2 251 251 254 254 0 c4
+port 13 nsew
+rlabel metal1 2 0 8 6 0 gnd
+port 14 nsew
+rlabel metal1 244 426 250 432 0 vdd
+port 15 nsew
+rlabel metal3 143 224 146 236 0 G32
+rlabel metal3 116 224 119 236 0 T32
+<< end >>

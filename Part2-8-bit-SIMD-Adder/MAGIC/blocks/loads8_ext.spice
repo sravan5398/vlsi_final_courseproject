@@ -1,0 +1,94 @@
+* NGSPICE file created from loads8.ext - technology: scmos
+
+.subckt loads8 s0 s1 s2 s3 s4 s5 s6 s7 gnd vdd
+M1000 inv2p5_2/y s2 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.648p ps=3.24u
+M1001 inv2p5_2/y s2 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=1.296p ps=5.04u
+M1002 inv2p5_3/y s3 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=5.184p ps=25.92u
+M1003 inv2p5_3/y s3 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=10.368p ps=40.32u
+M1004 inv2p5_4/y s4 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0 ps=0
+M1005 inv2p5_4/y s4 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=0 ps=0
+M1006 inv2p5_5/y s5 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0 ps=0
+M1007 inv2p5_5/y s5 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=0 ps=0
+M1008 inv2p5_6/y s6 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0 ps=0
+M1009 inv2p5_6/y s6 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=0 ps=0
+M1010 inv2p5_7/y s7 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0 ps=0
+M1011 inv2p5_7/y s7 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=0 ps=0
+M1012 inv2p5_0/y s0 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0 ps=0
+M1013 inv2p5_0/y s0 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=0 ps=0
+M1014 inv2p5_1/y s1 gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0 ps=0
+M1015 inv2p5_1/y s1 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=0 ps=0
+C0 s0 gnd 0.01778f
+C1 s0 vdd 0.07697f
+C2 s3 gnd 0.01778f
+C3 gnd s1 0.01778f
+C4 inv2p5_6/y s6 0.09996f
+C5 s3 vdd 0.07697f
+C6 vdd s1 0.07697f
+C7 gnd inv2p5_3/y 0
+C8 vdd inv2p5_3/y 0.04518f
+C9 inv2p5_1/y s1 0.09996f
+C10 gnd s6 0.01778f
+C11 vdd s6 0.07697f
+C12 s4 inv2p5_4/y 0.09996f
+C13 inv2p5_0/y gnd 0
+C14 inv2p5_0/y vdd 0.04518f
+C15 s3 inv2p5_3/y 0.09996f
+C16 s2 inv2p5_2/y 0.09996f
+C17 s4 gnd 0.01778f
+C18 inv2p5_4/y gnd 0
+C19 s4 vdd 0.07697f
+C20 inv2p5_4/y vdd 0.04518f
+C21 inv2p5_2/y gnd 0
+C22 inv2p5_0/y s0 0.09996f
+C23 inv2p5_2/y vdd 0.04518f
+C24 s2 gnd 0.01778f
+C25 s2 vdd 0.07697f
+C26 inv2p5_6/y gnd 0
+C27 vdd inv2p5_6/y 0.04518f
+C28 gnd s7 0.01778f
+C29 vdd s7 0.07697f
+C30 inv2p5_5/y gnd 0
+C31 inv2p5_7/y s7 0.09996f
+C32 inv2p5_7/y gnd 0
+C33 inv2p5_1/y gnd 0
+C34 inv2p5_5/y vdd 0.04518f
+C35 inv2p5_7/y vdd 0.04518f
+C36 inv2p5_1/y vdd 0.04518f
+C37 s5 gnd 0.01778f
+C38 s5 vdd 0.07697f
+C39 s5 inv2p5_5/y 0.09996f
+C40 inv2p5_1/y 0 0.60943f
+C41 s1 0 1.4022f
+C42 gnd 0 8.37882f
+C43 inv2p5_0/y 0 0.60943f
+C44 s0 0 1.4022f
+C45 vdd 0 24.92992f
+C46 inv2p5_7/y 0 0.60943f
+C47 s7 0 1.4035f
+C48 inv2p5_6/y 0 0.60943f
+C49 s6 0 1.40542f
+C50 inv2p5_5/y 0 0.60943f
+C51 s5 0 1.40543f
+C52 inv2p5_4/y 0 0.60943f
+C53 s4 0 1.4022f
+C54 inv2p5_3/y 0 0.60943f
+C55 s3 0 1.4022f
+C56 inv2p5_2/y 0 0.60943f
+C57 s2 0 1.4022f
+.ends

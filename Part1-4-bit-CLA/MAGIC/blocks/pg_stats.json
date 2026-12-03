@@ -1,0 +1,14 @@
+{
+ "name": "pg",
+ "width_lambda": 450,
+ "height_lambda": 837,
+ "area_um2": 3050.9,
+ "gates": 25,
+ "blocks": [],
+ "nets_routed": 34,
+ "wire_length_lambda": 22668,
+ "drc_errors": 0,
+ "drc_clean": true,
+ "lvs": "layout: 90 transistors, schematic: 90 transistors\nLVS: MATCH",
+ "lvs_ok": true
+}

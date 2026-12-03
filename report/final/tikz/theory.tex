@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+ op/.style={circle,draw=accent,fill=accent!15,line width=.8pt,inner sep=0pt,minimum size=4.2mm},bf/.style={circle,draw=black!60,fill=white,inner sep=0pt,minimum size=2.2mm},ln/.style={line width=.7pt}]
+% ---- (a) ripple
+\begin{scope}
+\foreach\i/\l in{0/{$C_0$},1/0,2/1,3/2,4/3}{\node(i\i)at(3.2-.8*\i,0){\ifnum\i=0 $C_0$\else $\l$\fi};}
+\foreach\i in{0,...,4}\coordinate(p\i)at(3.2-.8*\i,-.3);
+\foreach\i/\y in{1/-.8,2/-1.5,3/-2.2,4/-2.9}{\node[op](o\i)at(3.2-.8*\i,\y){};\draw[ln](p\i)--(o\i);\draw[ln](o\i)--(3.2-.8*\i,-3.4)node[below]{$c_\i$};}
+\draw[ln,crit](p0)--(o1)--(o2)--(o3)--(o4);\draw[ln](p0)--(3.2,-3.4)node[below]{$c_0$};
+\node[align=center]at(1.6,-4.45){\textbf{(a) ripple}\\4 operators in series};
+\end{scope}
+% ---- (b) flat
+\begin{scope}[shift={(5.2,-.2)}]
+\draw[mos](0,0)--(2.9,0);\node[above]at(1.6,.02){$c_4^{\prime}$ (pull-down network)};
+\foreach\x/\n/\a in{0/1/{$g_3$},.75/2/{$p_3$,$g_2$},1.5/3/{$p_3$,$p_2$,$g_1$},2.25/4/{$p_3$,$p_2$,$p_1$,$g_0$},3/5/{$p_3$,$p_2$,$p_1$,$p_0$,$c_0$}}{
+ \foreach\g[count=\k]in\a{\draw[mos](\x,-.62*\k+.62)--(\x,-.62*\k+.42)--(\x-.1,-.62*\k+.42)(\x-.1,-.62*\k+.2)--(\x,-.62*\k+.2)--(\x,-.62*\k);\draw[mosb](\x-.1,-.62*\k+.47)--(\x-.1,-.62*\k+.15);\draw[mosb](\x-.16,-.62*\k+.44)--(\x-.16,-.62*\k+.18);\node[font=\tiny,left,inner sep=1pt]at(\x-.17,-.62*\k+.31){\g};}
+ \gnd{\x}{-.62*\n}}
+\draw[mos](2.9,0)--(3,0);\draw[crit](3.25,0)--(3.25,-3.1);\node[crtx,right,align=left,font=\scriptsize]at(3.3,-1.6){5 in\\series};
+\node[align=center]at(1.7,-4.25){\textbf{(b) flat look-ahead}\\2 levels, but a stack of 5};
+\end{scope}
+% ---- (c) prefix
+\begin{scope}[shift={(11.6,0)}]
+\foreach\i/\l in{0/{$C_0$},1/0,2/1,3/2,4/3}{\node at(3.2-.8*\i,0){\ifnum\i=0 $C_0$\else $\l$\fi};\coordinate(p\i)at(3.2-.8*\i,-.3);}
+\node[op](a1)at(2.4,-.9){};\node[op](a4)at(0,-.9){};\node[op](b2)at(1.6,-1.9){};\node[op](c3)at(.8,-2.8){};\node[op](c4)at(0,-2.8){};
+\draw[ln](p1)--(a1)(p4)--(a4)(p3)--(a4)(p2)--(b2)(p3)--(c3)(a4)--(c4)(p0)--(3.2,-3.4)node[below]{$c_0$};
+\draw[ln,crit](p0)--(a1)--(b2)--(c3);\draw[ln](b2)--(c4);
+\foreach\x/\n/\c in{2.4/1/a1,1.6/2/b2,.8/3/c3,0/4/c4}\draw[ln](\c)--(\x,-3.4)node[below]{$c_\n$};
+\node[font=\scriptsize,fill=white,inner sep=1pt,right]at(2.68,-.95){MAJ};\node[font=\scriptsize,fill=white,inner sep=1pt,right]at(1.88,-1.95){OAI};\node[font=\scriptsize,fill=white,inner sep=1pt,right]at(1.08,-2.85){AOI};\node[font=\scriptsize,left,align=right]at(-.15,-.95){$G_{32}$,\\$T_{32}$};\node[font=\scriptsize,left]at(-.15,-2.85){AOI};
+\node[align=center]at(1.6,-4.45){\textbf{(c) prefix tree (this work)}\\depth 3, at most 2 in series};
+\end{scope}
+\end{tikzpicture}

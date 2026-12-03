@@ -1,0 +1,53 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line width=.6pt]
+\ctikzset{logic ports=ieee,logic ports/scale=.62,logic ports/fill=white}
+% ===== (a) P/G slice
+\begin{scope}
+\node[nand port,fill=cpg](gn)at(1.9,1.5){};\node[nor port,fill=cpg](tn)at(1.9,0){};
+\node[not port,fill=cpg](g)at(4.1,2.1){};\node[not port,fill=cpg](t)at(4.1,-.6){};
+\node[nor port,fill=cpg](p)at(6.5,1.5){};\node[nand port,fill=cpg](pn)at(6.5,0){};
+\draw(gn.in 1)--++(-.75,0)coordinate(A)node[left]{$a_i$};\draw(tn.in 2)--(tn.in 2-|A)node[left]{$b_i$};
+\draw(gn.in 2)--++(-.2,0)coordinate(x1)--(x1|-tn.in 2);\fill(x1|-tn.in 2)circle(.045);
+\draw(tn.in 1)--++(-.5,0)coordinate(x2)--(x2|-gn.in 1);\fill(x2|-gn.in 1)circle(.045);
+\draw(gn.out)--++(.35,0)coordinate(y1)|-(g.in);\draw(tn.out)--++(.35,0)coordinate(y2)|-(t.in);\fill(y1)circle(.045);\fill(y2)circle(.045);
+\draw(g.out)--++(.25,0)|-(p.in 1);\draw(t.out)--++(.25,0)|-(pn.in 2);
+\draw(y2)--++(1.05,0)coordinate(z2)|-(p.in 2);\draw(y1)--++(.85,0)coordinate(z1)|-(pn.in 1);
+\draw(y1)--++(0,1.35)coordinate(gg)--(gg-|p.out)node[right]{$g_i^{\prime}$};\draw(y2)--++(0,-1.45)coordinate(tt)--(tt-|p.out)node[right]{$t_i^{\prime}$};
+\fill(g.out)++(.25,0)circle(.045);\fill(t.out)++(.25,0)circle(.045);\draw(g.out)--++(.25,0)--++(0,.3)coordinate(gx)--(gx-|p.out)node[right]{$g_i$};\draw(t.out)--++(.25,0)--++(0,-.4)coordinate(tx)--(tx-|p.out)node[right]{$t_i$};
+\draw(p.out)--++(.15,0)node[right]{$p_i$};\draw(pn.out)--++(.15,0)node[right]{$p_i^{\prime}$};
+\node[font=\small,align=center]at(3.6,-2.5){\textbf{(a)} P/G slice of one bit: 20 T};
+\end{scope}
+% ===== (b) G32,T32
+\begin{scope}[shift={(9.1,0)}]
+\node[or port,fill=ccy](o1)at(2.1,1.75){};\node[nand port,fill=ccy](n1)at(3.55,1.58){};\draw(o1.out)--(n1.in 1);
+\draw(o1.in 1)--++(-.3,0)node[left]{$g_2^{\prime}$};\draw(o1.in 2)--++(-.3,0)node[left]{$t_3^{\prime}$};\draw(n1.in 2)--++(0,-.45)coordinate(q)--(q-|o1.in 2)--++(-.3,0)node[left]{$g_3^{\prime}$};\draw(n1.out)--++(.2,0)node[right]{$G_{32}=g_3+t_3g_2$};
+\node[nor port,fill=ccy](n2)at(2.6,-.5){};\draw(n2.in 1)--++(-.3,0)node[left]{$t_3^{\prime}$};\draw(n2.in 2)--++(-.3,0)node[left]{$t_2^{\prime}$};\draw(n2.out)--++(.2,0)node[right]{$T_{32}=t_3t_2$};
+\node[font=\small,align=center]at(3.3,-2.5){\textbf{(b)} group signals of bits 3:2 (OAI21 + NOR2): 10 T};
+\end{scope}
+% ===== (c) carry chain
+\begin{scope}[shift={(0,-7.3)}]
+\node[draw,fill=ccy,minimum width=1.25cm,minimum height=1.5cm,align=center](maj)at(1.5,0){mirror\\MAJ\\$3\times$};\draw[fill=white](maj.east)++(.07,0)circle(.07)coordinate(mo);
+\draw(maj.west|-0,.5)--++(-.45,0)node[left]{$a_0$};\draw[crit](maj.west)--++(-.45,0)node[left,text=black]{$b_0$};\draw(maj.west|-0,-.5)--++(-.45,0)node[left]{$c_0$};
+% OAI c2
+\node[or port,fill=ccy](o2)at(5,-.17){};\node[nand port,fill=ccy](n3)at(6.45,-.34){};\draw(o2.out)--(n3.in 1);
+\draw[crit](mo)++(.07,0)--(o2.in 1);\draw(o2.in 2)--++(-.2,0)--++(0,-.5)node[below]{$t_1^{\prime}$};\draw(n3.in 2)--++(0,-.65)node[below]{$g_1^{\prime}$};
+% AOI c3
+\node[and port,fill=ccy](a3)at(9.9,-.17){};\node[nor port,fill=ccy](n4)at(11.35,-.34){};\draw(a3.out)--(n4.in 1);
+\draw[crit](n3.out)--++(.3,0)coordinate(c2)--(c2|-a3.in 1)--(a3.in 1);\draw(a3.in 2)--++(-.2,0)--++(0,-.5)node[below]{$t_2$};\draw(n4.in 2)--++(0,-.65)node[below]{$g_2$};
+\draw[crit](n4.out)--(n4.out-|13.6,0)coordinate(c3);
+% AOI c4
+\node[and port,fill=ccy](a4)at(9.9,-2.67){};\node[nor port,fill=ccy](n5)at(11.35,-2.84){};\draw(a4.out)--(n5.in 1);
+\draw(c2)++(0,0)|-(a4.in 1);\fill(c2)circle(.05);\draw(a4.in 2)--++(-.2,0)--++(0,-.5)node[below]{$T_{32}$};\draw(n5.in 2)--++(0,-.65)node[below]{$G_{32}$};
+\node[not port,fill=ccy](i4)at(13.1,-2.84){};\draw(n5.out)--node[above]{$c_4^{\prime}$}(i4.in);\draw(i4.out)--++(.5,0)node[right]{$c_4$};
+% names
+\draw[crit](mo)++(.4,0)coordinate(c1);\node[above,font=\footnotesize]at(3.6,-.02){$c_1^{\prime}$};\node[below right,font=\footnotesize]at(c2){$c_2$};\node[below,font=\footnotesize]at(12.4,-.34){$c_3^{\prime}$};
+\node[font=\scriptsize,text=accent]at(5.75,-1.75){OAI21 $3\times$};\node[font=\scriptsize,text=accent]at(10.65,-1.75){AOI21 $3\times$};\node[font=\scriptsize,text=accent]at(10.65,-4.25){AOI21 $2\times$};\node[font=\scriptsize,text=accent]at(12.95,-3.45){INV $1.5\times$};
+% sums
+\foreach\x/\i/\s/\k in{1.1/0/$p_0$/1,3.25/1/$p_1^{\prime}$/1,8.05/2/$p_2$/2,13.6/3/$p_3^{\prime}$/3}{
+ \node[draw,fill=csm,minimum width=1.15cm,minimum height=.95cm,align=center,inner sep=1pt](x\i)at(\x,2.2){TG-XOR\\$\k\times$};\draw[arr](x\i.north)--++(0,.5)node[above]{$s_\i$};\draw(x\i.west)--++(-.18,0)node[left,inner sep=1pt]{\s};}
+\draw(.55,-.5)--(.55,-1.15)--(2.55,-1.15)--(2.55,1.35)--(1.1,1.35)--(x0.south);\fill(.55,-.5)circle(.05);
+\draw(3.25,0)--(x1.south);\fill(3.25,0)circle(.05);
+\draw(c2)--(c2|-0,1.2)-|(x2.south);
+\draw[crit](c3)-|(x3.south);\draw[crit,arr](x3.north)--++(0,.5);
+\node[font=\small,align=center]at(7.2,-5.0){\textbf{(c)} carry chain and sum cells: every carry gate inverts, so $c_1^{\prime},c_2,c_3^{\prime},c_4^{\prime}$ alternate in polarity and no inverter is needed on the path.\\{\color{critred}Red}: post-layout critical path $b_0\rightarrow c_1^{\prime}\rightarrow c_2\rightarrow c_3^{\prime}\rightarrow s_3$.};
+\end{scope}
+\end{tikzpicture}

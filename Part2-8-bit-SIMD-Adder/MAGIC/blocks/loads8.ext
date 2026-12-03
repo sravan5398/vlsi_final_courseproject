@@ -1,0 +1,92 @@
+timestamp 1796228255
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inv2p5 inv2p5_7 1 0 36 0 1 1485
+use inv2p5 inv2p5_6 1 0 36 0 1 1278
+use inv2p5 inv2p5_5 1 0 36 0 1 1071
+use inv2p5 inv2p5_4 1 0 36 0 1 864
+use inv2p5 inv2p5_3 1 0 36 0 1 657
+use inv2p5 inv2p5_2 1 0 36 0 1 450
+use inv2p5 inv2p5_1 1 0 36 0 1 243
+use inv2p5 inv2p5_0 1 0 36 0 1 36
+port "s0" 1 -1 26 2 29 m2
+port "s1" 2 -1 233 2 236 m2
+port "s2" 3 -1 440 2 443 m2
+port "s3" 4 -1 647 2 650 m2
+port "s4" 5 -1 854 2 857 m2
+port "s5" 6 -1 1061 2 1064 m2
+port "s6" 7 -1 1268 2 1271 m2
+port "s7" 8 -1 1475 2 1478 m2
+port "vdd" 10 91 1677 97 1683 m1
+port "gnd" 9 2 0 8 6 m1
+node "s0" 3 632.843 -1 26 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "s1" 3 632.843 -1 233 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "s2" 3 632.843 -1 440 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "s3" 3 632.843 -1 647 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "s4" 3 632.843 -1 854 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "s5" 3 632.843 -1 1061 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "s6" 3 632.843 -1 1268 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "s7" 3 632.843 -1 1475 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 108 216 134 0 0 0 0 0 0
+node "vdd" 28 8290.45 91 1677 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12738 4258 0 0 0 0 0 0 0 0 0 0
+node "gnd" 28 8228.06 2 0 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12642 4226 0 0 0 0 0 0 0 0 0 0
+cap "gnd" "s7" 12.3065
+cap "gnd" "s2" 12.3065
+cap "gnd" "s4" 12.3065
+cap "gnd" "s5" 12.3065
+cap "gnd" "s0" 12.3065
+cap "gnd" "s1" 12.3065
+cap "gnd" "s3" 12.3065
+cap "gnd" "s6" 12.3065
+cap "inv2p5_0/a" "inv2p5_0/y" 0.293222
+cap "inv2p5_0/a" "inv2p5_0/gnd" 3.4552
+cap "inv2p5_1/a" "inv2p5_1/y" 0.293222
+cap "inv2p5_1/a" "inv2p5_1/gnd" 3.4552
+cap "inv2p5_2/a" "inv2p5_2/y" 0.293222
+cap "inv2p5_2/a" "inv2p5_2/gnd" 3.4552
+cap "inv2p5_3/a" "inv2p5_3/gnd" 3.4552
+cap "inv2p5_3/a" "inv2p5_3/y" 0.223061
+cap "inv2p5_3/a" "inv2p5_3/y" 0.0701606
+cap "inv2p5_4/a" "inv2p5_4/y" 0.195002
+cap "inv2p5_4/a" "inv2p5_4/gnd" 3.4552
+cap "inv2p5_4/a" "inv2p5_4/a" 0.0230693
+cap "inv2p5_4/a" "inv2p5_4/y" 0.0982201
+cap "s5" "inv2p5_5/gnd" 3.4552
+cap "s5" "inv2p5_5/y" 0.12953
+cap "s5" "inv2p5_5/a" 0.015729
+cap "inv2p5_5/y" "inv2p5_5/a" 0.163692
+cap "inv2p5_6/a" "s6" 0.00838883
+cap "inv2p5_6/gnd" "s6" 3.4552
+cap "inv2p5_6/y" "s6" 0.0640575
+cap "inv2p5_6/y" "inv2p5_6/a" 0.229165
+cap "inv2p5_7/a" "s7" 0.00482358
+cap "inv2p5_7/y" "s7" 0.00741064
+cap "inv2p5_7/gnd" "s7" 1.55593
+cap "inv2p5_7/gnd" "inv2p5_7/a" 1.89926
+cap "inv2p5_7/y" "inv2p5_7/a" 0.285811
+merge "inv2p5_7/gnd" "inv2p5_6/gnd" -876.072 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1200 -496 0 0 0 0 0 0 0 0 0 0
+merge "inv2p5_6/gnd" "inv2p5_5/gnd"
+merge "inv2p5_5/gnd" "inv2p5_4/gnd"
+merge "inv2p5_4/gnd" "inv2p5_3/gnd"
+merge "inv2p5_3/gnd" "inv2p5_2/gnd"
+merge "inv2p5_2/gnd" "inv2p5_1/gnd"
+merge "inv2p5_1/gnd" "inv2p5_0/gnd"
+merge "inv2p5_0/gnd" "gnd"
+merge "inv2p5_7/vdd" "inv2p5_6/vdd" -922.045 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1200 -496 0 0 0 0 0 0 0 0 0 0
+merge "inv2p5_6/vdd" "inv2p5_5/vdd"
+merge "inv2p5_5/vdd" "inv2p5_4/vdd"
+merge "inv2p5_4/vdd" "inv2p5_3/vdd"
+merge "inv2p5_3/vdd" "inv2p5_2/vdd"
+merge "inv2p5_2/vdd" "inv2p5_1/vdd"
+merge "inv2p5_1/vdd" "inv2p5_0/vdd"
+merge "inv2p5_0/vdd" "vdd"
+merge "inv2p5_6/a" "s6" -8.53189 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "inv2p5_0/a" "s0" -11.7556 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "inv2p5_1/a" "s1" -11.7556 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "inv2p5_2/a" "s2" -11.7556 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "inv2p5_4/a" "s4" -11.7556 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "inv2p5_3/a" "s3" -11.7556 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "inv2p5_5/a" "s5" -8.52539 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0
+merge "inv2p5_7/a" "s7" -10.4524 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0

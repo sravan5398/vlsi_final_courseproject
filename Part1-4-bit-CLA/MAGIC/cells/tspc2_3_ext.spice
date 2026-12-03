@@ -1,0 +1,24 @@
+* NGSPICE file created from tspc2_3.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt tspc2_3 gnd vdd xn clk y
+M1000 a_13_11# xn gnd Gnd nfet w=2.16u l=0.18u
++  ad=1.2636p pd=3.33u as=1.5552p ps=5.76u
+M1001 y clk a_13_11# Gnd nfet w=2.16u l=0.18u
++  ad=1.7496p pd=5.94u as=1.2636p ps=3.33u
+M1002 y clk vdd vdd pfet w=2.16u l=0.18u
++  ad=1.7496p pd=5.94u as=2.3328p ps=6.48u
+C0 y xn 0.0017f
+C1 xn a_13_11# 0
+C2 y clk 0.10128f
+C3 gnd xn 0.00204f
+C4 vdd xn 0.11658f
+C5 y a_13_11# 0
+C6 y gnd 0
+C7 vdd y 0.03993f
+C8 gnd clk 0
+C9 vdd clk 0.06898f
+C10 gnd a_13_11# 0
+.ends
+
